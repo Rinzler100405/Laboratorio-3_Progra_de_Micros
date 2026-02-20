@@ -1,0 +1,43 @@
+<ASSEMBLER_INFO>
+ <VERSION>2.2.8</VERSION>
+ <DEVICE>"ATmega328P"</DEVICE>
+ <WORKING_DIR>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\Debug</WORKING_DIR>
+ <INCLUDE_PATH>
+  <DIR>C:/Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\avrasm\inc</DIR>
+  <DIR>C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\avr8\avrassembler\Include</DIR>
+  <DIR></DIR>
+ </INCLUDE_PATH>
+ <SOURCE_FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</SOURCE_FILE>
+ <INCLUDED_FILES>
+  <FILE>C:/Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\avrasm\inc\m328Pdef.inc</FILE>
+  <FILE>C:/Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\avrasm\inc\M328PDEF.inc</FILE>
+ </INCLUDED_FILES>
+ <OBJECT_FILES>
+  <FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\Debug\POSTLAB3.obj</FILE>
+ </OBJECT_FILES>
+ <HEX_FILES>
+  <FILE>POSTLAB3.hex</FILE>
+ </HEX_FILES>
+ <OUTPUT_FILES>
+  <FILE>POSTLAB3.map</FILE>
+  <FILE>POSTLAB3.lss</FILE>
+ </OUTPUT_FILES>
+ <LABELS>
+  <SETUP><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>34</LINE></SETUP>
+  <PCINT0_ISR><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>165</LINE></PCINT0_ISR>
+  <TMR0_ISR><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>233</LINE></TMR0_ISR>
+  <T7S><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>36</LINE></T7S>
+  <MAIN_LOOP><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>119</LINE></MAIN_LOOP>
+  <DISPLAY_HEX><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>125</LINE></DISPLAY_HEX>
+  <DISPLAY_DIGIT><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>144</LINE></DISPLAY_DIGIT>
+  <CHECK_DEC><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>192</LINE></CHECK_DEC>
+  <DELAY><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>221</LINE></DELAY>
+  <END_ISR><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>213</LINE></END_ISR>
+  <D1><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>223</LINE></D1>
+  <D2><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>225</LINE></D2>
+  <SHOW_DISPLAYS><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>267</LINE></SHOW_DISPLAYS>
+  <DLY1><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>278</LINE></DLY1>
+  <DLY2><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>294</LINE></DLY2>
+  <END_TMR0><FILE>C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm</FILE><LINE>305</LINE></END_TMR0>
+ </LABELS>
+</ASSEMBLER_INFO>
