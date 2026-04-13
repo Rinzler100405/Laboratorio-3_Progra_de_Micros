@@ -1,5 +1,5 @@
 
-AVRASM ver. 2.2.8  C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm Thu Feb 19 12:26:59 2026
+AVRASM ver. 2.2.8  C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm Fri Feb 20 08:53:58 2026
 
 [builtin](2): Including file 'C:/Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\avrasm\inc\m328Pdef.inc'
 C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3\main.asm(9): Including file 'C:/Program Files (x86)\Atmel\Studio\7.0\Packs\atmel\ATmega_DFP\1.7.374\avrasm\inc\M328PDEF.inc'
@@ -1048,11 +1048,11 @@ C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3
                                  
                                  // Vector de interrupcion
                                  .org	PCI0addr
-000006 c06d                      RJMP	PCINT0_ISR
+000006 c060                      RJMP	PCINT0_ISR
                                  
                                  // Vector de Timer0
                                  .org	OVF0addr
-000020 c07e                      RJMP	TMR0_ISR
+000020 c071                      RJMP	TMR0_ISR
                                  
                                   /****************************************/
                                  // Configuración de la pila
@@ -1076,7 +1076,7 @@ C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3
                                  	// Configuramos nuestro contador para que inicie en 0, para el contador de LEDs
 00002d e020                      	LDI		R18, 0
                                  
-                                 	// Configuramos el contador para mostrar el número hexadecimal del display de 7 segmentos
+                                 	// Configuramos el contador para mostrar el número decimal de unidades de segundos 
 00002e e030                      	LDI		R19, 0
                                  
                                  	// Configuramos el contador que aumenta cada 10 ms (0-99)
@@ -1160,7 +1160,7 @@ C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3
                                  /****************************************/
                                  // NON-Interrupt subroutines
                                  
-                                 DISPLAY_HEX:
+                                 DISPLAY_DIGIT:
 00005a 93ff                      	PUSH	ZH
 00005b 93ef                      	PUSH	ZL
 00005c 930f                      	PUSH	R16
@@ -1168,7 +1168,7 @@ C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3
 00005d e0f0                      	LDI		ZH, HIGH(T7S << 1)
 00005e e4ea                      	LDI		ZL, LOW(T7S << 1)
                                  
-00005f 0fe3                      	ADD		ZL, R19
+00005f 0fe7                      	ADD		ZL, R23
 000060 1df1                      	ADC		ZH, R1
                                  
 000061 9104                      	LPM		R16, Z
@@ -1178,173 +1178,156 @@ C:\Users\obreg\OneDrive\Documents\GitHub\Laboratorio-3_Progra_de_Micros\POSTLAB3
 000064 91ef                      	POP		ZL
 000065 91ff                      	POP		ZH
 000066 9508                      	RET
-                                 
-                                 DISPLAY_DIGIT:
-000067 93ff                      	PUSH	ZH
-000068 93ef                      	PUSH	ZL
-000069 930f                      	PUSH	R16
-                                 
-00006a e0f0                      	LDI		ZH, HIGH(T7S << 1)
-00006b e4ea                      	LDI		ZL, LOW(T7S << 1)
-                                 
-00006c 0fe7                      	ADD		ZL, R23
-00006d 1df1                      	ADC		ZH, R1
-                                 
-00006e 9104                      	LPM		R16, Z
-00006f b90b                      	OUT		PORTD, R16
-                                 
-000070 910f                      	POP		R16
-000071 91ef                      	POP		ZL
-000072 91ff                      	POP		ZH
-000073 9508                      	RET
                                  /****************************************/
                                  // Interrupt routines
                                  
                                  PCINT0_ISR:
-000074 930f                      	PUSH	R16
-000075 934f                      	PUSH	R20
-000076 935f                      	PUSH	R21
-000077 b70f                      	IN		R16, SREG
-000078 930f                      	PUSH	R16
+000067 930f                      	PUSH	R16
+000068 934f                      	PUSH	R20
+000069 935f                      	PUSH	R21
+00006a b70f                      	IN		R16, SREG
+00006b 930f                      	PUSH	R16
                                  
                                  	// Pulsador PB0 presionado?
-000079 9918                      	SBIC	PINB, PB0
-00007a c00b                      	RJMP	CHECK_DEC
+00006c 9918                      	SBIC	PINB, PB0
+00006d c00b                      	RJMP	CHECK_DEC
                                  
                                  	// Antirrebote
-00007b 940e 0098                 	CALL	DELAY
+00006e 940e 008b                 	CALL	DELAY
                                  
                                  	// Revisar nuevamente el pulsador
-00007d 9918                      	SBIC	PINB, PB0
-00007e c013                      	RJMP	END_ISR
+000070 9918                      	SBIC	PINB, PB0
+000071 c013                      	RJMP	END_ISR
                                  	
                                  	// Incrementar
-00007f 9523                      	INC		R18
+000072 9523                      	INC		R18
+000073 b108                      	IN		R16, PORTC
+000074 7300                      	ANDI	R16, 0x30 // Conservar solo PC4 y PC5
+000075 702f                      	ANDI	R18, 0x0F // Mantener solo los primeros 4 bits
+000076 2b02                      	OR		R16, R18
+000077 b908                      	OUT		PORTC, R16
+000078 c00c                      	RJMP	END_ISR
+                                 
+                                 CHECK_DEC:
+                                 	
+                                 	// Pulsador PB1 presionado?
+000079 9919                      	SBIC	PINB, PB1
+00007a c00a                      	RJMP	END_ISR
+                                 
+                                 	// Antirebote
+00007b 940e 008b                 	CALL	DELAY
+                                 
+                                 	// Revisar nuevamente el pulsador
+00007d 9919                      	SBIC	PINB, PB1
+00007e c006                      	RJMP	END_ISR
+                                 
+                                 	// Decrementar
+00007f 952a                      	DEC		R18
 000080 b108                      	IN		R16, PORTC
 000081 7f00                      	ANDI	R16, 0xF0 // Conservar desde PC4-PC7
 000082 702f                      	ANDI	R18, 0x0F // Mantener solo los primeros 4 bits
 000083 2b02                      	OR		R16, R18
 000084 b908                      	OUT		PORTC, R16
-000085 c00c                      	RJMP	END_ISR
-                                 
-                                 CHECK_DEC:
-                                 	
-                                 	// Pulsador PB1 presionado?
-000086 9919                      	SBIC	PINB, PB1
-000087 c00a                      	RJMP	END_ISR
-                                 
-                                 	// Antirebote
-000088 940e 0098                 	CALL	DELAY
-                                 
-                                 	// Revisar nuevamente el pulsador
-00008a 9919                      	SBIC	PINB, PB1
-00008b c006                      	RJMP	END_ISR
-                                 
-                                 	// Decrementar
-00008c 952a                      	DEC		R18
-00008d b108                      	IN		R16, PORTC
-00008e 7f00                      	ANDI	R16, 0xF0 // Conservar desde PC4-PC7
-00008f 702f                      	ANDI	R18, 0x0F // Mantener solo los primeros 4 bits
-000090 2b02                      	OR		R16, R18
-000091 b908                      	OUT		PORTC, R16
                                  
                                  END_ISR:
-000092 910f                      	POP		R16
-000093 bf0f                      	OUT		SREG, R16
-000094 915f                      	POP		R21
-000095 914f                      	POP		R20
-000096 910f                      	POP		R16
-000097 9518                      	RETI
+000085 910f                      	POP		R16
+000086 bf0f                      	OUT		SREG, R16
+000087 915f                      	POP		R21
+000088 914f                      	POP		R20
+000089 910f                      	POP		R16
+00008a 9518                      	RETI
                                  
                                  DELAY:
-000098 e644                      	LDI		R20, 100
+00008b e644                      	LDI		R20, 100
                                  D1:
-000099 ec58                      	LDI		R21, 200
+00008c ec58                      	LDI		R21, 200
                                  D2:
-00009a 955a                      	DEC		R21
-00009b f7f1                      	BRNE	D2
-00009c 954a                      	DEC		R20
-00009d f7d9                      	BRNE	D1
-00009e 9508                      	RET
+00008d 955a                      	DEC		R21
+00008e f7f1                      	BRNE	D2
+00008f 954a                      	DEC		R20
+000090 f7d9                      	BRNE	D1
+000091 9508                      	RET
                                  
                                  
                                  TMR0_ISR:
-00009f 930f                      	PUSH	R16
-0000a0 b70f                      	IN		R16, SREG
-0000a1 930f                      	PUSH	R16
+000092 930f                      	PUSH	R16
+000093 b70f                      	IN		R16, SREG
+000094 930f                      	PUSH	R16
+000095 931f                      	PUSH	R17
                                  
                                  	// Recargar para 10 ms
-0000a2 e604                      	LDI		R16, 100
-0000a3 bd06                      	OUT		TCNT0, R16
+000096 e604                      	LDI		R16, 100
+000097 bd06                      	OUT		TCNT0, R16
                                  
                                  	// Incrementar contador en 10 ms
-0000a4 9543                      	INC		R20
-0000a5 3644                      	CPI		R20, 100
-0000a6 f451                      	BRNE	SHOW_DISPLAYS
+000098 9543                      	INC		R20
+000099 3644                      	CPI		R20, 100
+00009a f451                      	BRNE	SHOW_DISPLAYS
                                  
                                  	// Ya paso 1 segundo
-0000a7 2744                      	CLR		R20
+00009b 2744                      	CLR		R20
                                  
                                  	// Incrementar unidades
-0000a8 9533                      	INC		R19
+00009c 9533                      	INC		R19
                                  
-0000a9 303a                      	CPI		R19, 10
-0000aa f030                      	BRLO	SHOW_DISPLAYS
+00009d 303a                      	CPI		R19, 10
+00009e f030                      	BRLO	SHOW_DISPLAYS
                                  
                                  	// Si llega a 10, reset unidades e inc decenas
-0000ab 2733                      	CLR		R19
-0000ac 9563                      	INC		R22
+00009f 2733                      	CLR		R19
+0000a0 9563                      	INC		R22
                                  
-0000ad 3066                      	CPI		R22, 6
-0000ae f010                      	BRLO	SHOW_DISPLAYS
+0000a1 3066                      	CPI		R22, 6
+0000a2 f010                      	BRLO	SHOW_DISPLAYS
                                  
                                  	// Si llega a 60 segundos, reset all
-0000af 2766                      	CLR		R22
-0000b0 2733                      	CLR		R19
+0000a3 2766                      	CLR		R22
+0000a4 2733                      	CLR		R19
                                  
                                  SHOW_DISPLAYS:
                                  	// Mostrar decenas (A4)
-0000b1 9a45                      	SBI		PORTC, PC5  // Apagar unidades
-0000b2 9844                      	CBI		PORTC, PC4  // Encender decenas
+0000a5 9a45                      	SBI		PORTC, PC5  // Apagar unidades
+0000a6 9844                      	CBI		PORTC, PC4  // Encender decenas
                                  
-0000b3 2f76                      	MOV		R23, R22
-0000b4 dfb2                      	RCALL	DISPLAY_DIGIT
+0000a7 2f76                      	MOV		R23, R22
+0000a8 dfb1                      	RCALL	DISPLAY_DIGIT
                                  
                                  	// Retardo para mostrar display1 con mayor claridad
-0000b5 ef0f                      	LDI		R16, 255
-0000b6 e218                      	LDI		R17, 40
+0000a9 ef0f                      	LDI		R16, 255
+0000aa e218                      	LDI		R17, 40
                                  DLY1:
-0000b7 950a                      	DEC		R16
-0000b8 f7f1                      	BRNE	DLY1
-0000b9 951a                      	DEC		R17
-0000ba f7e1                      	BRNE	DLY1
+0000ab 950a                      	DEC		R16
+0000ac f7f1                      	BRNE	DLY1
+0000ad 951a                      	DEC		R17
+0000ae f7e1                      	BRNE	DLY1
                                  
                                  	// Mostrar unidades
-0000bb 9a44                      	SBI		PORTC, PC4  // Apagar decenas
-0000bc 9845                      	CBI		PORTC, PC5  // Encender unidades
+0000af 9a44                      	SBI		PORTC, PC4  // Apagar decenas
+0000b0 9845                      	CBI		PORTC, PC5  // Encender unidades
                                  
-0000bd 2f73                      	MOV		R23, R19
-0000be dfa8                      	RCALL	DISPLAY_DIGIT
+0000b1 2f73                      	MOV		R23, R19
+0000b2 dfa7                      	RCALL	DISPLAY_DIGIT
                                  
                                  	// Retardo para mostrar display2 con mayor claridad
-0000bf ef0f                      	LDI		R16, 255
-0000c0 e218                      	LDI		R17, 40
+0000b3 ef0f                      	LDI		R16, 255
+0000b4 e218                      	LDI		R17, 40
                                  DLY2:
-0000c1 950a                      	DEC		R16
-0000c2 f7f1                      	BRNE	DLY2
-0000c3 951a                      	DEC		R17
-0000c4 f7e1                      	BRNE	DLY2
+0000b5 950a                      	DEC		R16
+0000b6 f7f1                      	BRNE	DLY2
+0000b7 951a                      	DEC		R17
+0000b8 f7e1                      	BRNE	DLY2
                                  
                                  	// Apagar ambos, para evitar ghosting en los LEDs de los displays
-0000c5 9a44                      	SBI		PORTC, PC4
-0000c6 9a45                      	SBI		PORTC, PC5
+0000b9 9a44                      	SBI		PORTC, PC4
+0000ba 9a45                      	SBI		PORTC, PC5
                                  	
                                  
                                  END_TMR0:
-0000c7 910f                      	POP		R16
-0000c8 bf0f                      	OUT		SREG, R16
-0000c9 910f                      	POP		R16
-0000ca 9518                      	RETI
+0000bb 911f                      	POP		R17
+0000bc 910f                      	POP		R16
+0000bd bf0f                      	OUT		SREG, R16
+0000be 910f                      	POP		R16
+0000bf 9518                      	RETI
                                  /****************************************/
 
 
@@ -1363,15 +1346,15 @@ counted separately from r26..r31 here.
 .dseg memory usage only counts static data declared with .byte
 
 "ATmega328P" register use summary:
-x  :   0 y  :   0 z  :   2 r0 :   0 r1 :   2 r2 :   0 r3 :   0 r4 :   0 
+x  :   0 y  :   0 z  :   1 r0 :   0 r1 :   1 r2 :   0 r3 :   0 r4 :   0 
 r5 :   0 r6 :   0 r7 :   0 r8 :   0 r9 :   0 r10:   0 r11:   0 r12:   0 
-r13:   0 r14:   0 r15:   0 r16:  54 r17:   4 r18:   7 r19:   7 r20:   8 
+r13:   0 r14:   0 r15:   0 r16:  50 r17:   6 r18:   7 r19:   6 r20:   8 
 r21:   4 r22:   5 r23:   3 r24:   0 r25:   0 r26:   0 r27:   0 r28:   0 
-r29:   0 r30:   8 r31:   8 
+r29:   0 r30:   4 r31:   4 
 Registers used: 12 out of 35 (34.3%)
 
 "ATmega328P" instruction use summary:
-.lds  :   0 .sts  :   0 adc   :   2 add   :   2 adiw  :   0 and   :   0 
+.lds  :   0 .sts  :   0 adc   :   1 add   :   1 adiw  :   0 and   :   0 
 andi  :   4 asr   :   0 bclr  :   0 bld   :   0 brbc  :   0 brbs  :   0 
 brcc  :   0 brcs  :   0 break :   0 breq  :   0 brge  :   0 brhc  :   0 
 brhs  :   0 brid  :   0 brie  :   0 brlo  :   2 brlt  :   0 brmi  :   0 
@@ -1381,10 +1364,10 @@ clc   :   0 clh   :   0 cli   :   0 cln   :   0 clr   :   4 cls   :   0
 clt   :   0 clv   :   0 clz   :   0 com   :   0 cp    :   0 cpc   :   0 
 cpi   :   3 cpse  :   0 dec   :   7 eor   :   0 fmul  :   0 fmuls :   0 
 fmulsu:   0 icall :   0 ijmp  :   0 in    :   4 inc   :   4 jmp   :   0 
-ld    :   0 ldd   :   0 ldi   :  25 lds   :   0 lpm   :   4 lsl   :   0 
+ld    :   0 ldd   :   0 ldi   :  23 lds   :   0 lpm   :   2 lsl   :   0 
 lsr   :   0 mov   :   2 movw  :   0 mul   :   0 muls  :   0 mulsu :   0 
-neg   :   0 nop   :   0 or    :   2 ori   :   0 out   :  13 pop   :  12 
-push  :  12 rcall :   2 ret   :   3 reti  :   2 rjmp  :   9 rol   :   0 
+neg   :   0 nop   :   0 or    :   2 ori   :   0 out   :  12 pop   :  10 
+push  :  10 rcall :   2 ret   :   2 reti  :   2 rjmp  :   9 rol   :   0 
 ror   :   0 sbc   :   0 sbci  :   0 sbi   :  21 sbic  :   4 sbis  :   0 
 sbiw  :   0 sbr   :   0 sbrc  :   0 sbrs  :   0 sec   :   0 seh   :   0 
 sei   :   1 sen   :   0 ser   :   0 ses   :   0 set   :   0 sev   :   0 
@@ -1395,7 +1378,7 @@ Instructions used: 27 out of 113 (23.9%)
 "ATmega328P" memory use summary [bytes]:
 Segment   Begin    End      Code   Data   Used    Size   Use%
 ---------------------------------------------------------------
-[.cseg] 0x000000 0x000196    330     16    346   32768   1.1%
+[.cseg] 0x000000 0x000180    308     16    324   32768   1.0%
 [.dseg] 0x000100 0x000100      0      0      0    2048   0.0%
 [.eseg] 0x000000 0x000000      0      0      0    1024   0.0%
 

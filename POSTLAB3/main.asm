@@ -38,7 +38,7 @@ SETUP:
 	// Configuramos nuestro contador para que inicie en 0, para el contador de LEDs
 	LDI		R18, 0
 
-	// Configuramos el contador para mostrar el número hexadecimal del display de 7 segmentos
+	// Configuramos el contador para mostrar el número decimal de unidades de segundos 
 	LDI		R19, 0
 
 	// Configuramos el contador que aumenta cada 10 ms (0-99)
@@ -122,25 +122,6 @@ MAIN_LOOP:
 /****************************************/
 // NON-Interrupt subroutines
 
-DISPLAY_HEX:
-	PUSH	ZH
-	PUSH	ZL
-	PUSH	R16
-
-	LDI		ZH, HIGH(T7S << 1)
-	LDI		ZL, LOW(T7S << 1)
-
-	ADD		ZL, R19
-	ADC		ZH, R1
-
-	LPM		R16, Z
-	OUT		PORTD, R16
-
-	POP		R16
-	POP		ZL
-	POP		ZH
-	RET
-
 DISPLAY_DIGIT:
 	PUSH	ZH
 	PUSH	ZL
@@ -183,7 +164,7 @@ PCINT0_ISR:
 	// Incrementar
 	INC		R18
 	IN		R16, PORTC
-	ANDI	R16, 0xF0 // Conservar desde PC4-PC7
+	ANDI	R16, 0x30 // Conservar solo PC4 y PC5
 	ANDI	R18, 0x0F // Mantener solo los primeros 4 bits
 	OR		R16, R18
 	OUT		PORTC, R16
@@ -234,6 +215,7 @@ TMR0_ISR:
 	PUSH	R16
 	IN		R16, SREG
 	PUSH	R16
+	PUSH	R17
 
 	// Recargar para 10 ms
 	LDI		R16, 100
@@ -303,6 +285,7 @@ DLY2:
 	
 
 END_TMR0:
+	POP		R17
 	POP		R16
 	OUT		SREG, R16
 	POP		R16
